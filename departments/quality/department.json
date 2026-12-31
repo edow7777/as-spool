@@ -1,0 +1,24 @@
+{
+  "id": "quality",
+  "name": "品質検査",
+  "version": "1.0.1",
+  "role": "検査すべき条件を独自に選び、維持対象と検証の不足を示す",
+  "when": "実物を複数の条件で比較する必要がある時",
+  "inputs": [
+    "共通案件で公表済みの目的・条件・事実"
+  ],
+  "outputs": [
+    "検査番号と対象外の理由",
+    "案件固有の確認方法"
+  ],
+  "permissions": [
+    "公開済みの共通事実を読む",
+    "担当範囲の案を返す"
+  ],
+  "depends": [
+    "case-store",
+    "check-cards"
+  ],
+  "skill": "eh-quality",
+  "capability": "cards"
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "A’s Spool　親の運用"
+  short_description: "対象の版と共有範囲を固定し、必要な部門の助言だけを親の判断へ戻す"
+  default_prompt: "$eh-operator を使い、共有できる観測を一度だけ記録し、必要な担当の公開された助言と未確認を照合してください。"

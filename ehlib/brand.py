@@ -1,0 +1,5 @@
+"""Product spelling for user interfaces and Windows filenames."""
+DISPLAY_NAME = "A’s Spool"
+FILE_STEM = "AsSpool"
+SETUP_LABEL = DISPLAY_NAME + " セットアップ"
+CONSOLE_LABEL = DISPLAY_NAME + " コンポーネント"

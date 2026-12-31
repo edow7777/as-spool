@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "components": [
+    {
+      "id": "registry",
+      "name": "機能と部門の台帳",
+      "version": "1.0.0",
+      "role": "公開された機能の役割と宣言の依存関係を照合する",
+      "when": "部門の選択や構成確認時",
+      "inputs": [
+        "機能一覧",
+        "部門の宣言",
+        "部門ごとの手順の有無"
+      ],
+      "outputs": [
+        "検証済みの一覧"
+      ],
+      "permissions": [
+        "宣言と手順の読み取りのみ"
+      ],
+      "depends": [],
+      "owner": "共通基盤の管理者",
+      "source_kind": "同梱ファイル",
+      "reference": "ehlib/registry.py"
+    },
+    {
+      "id": "case-store",
+      "name": "共通案件",
+      "version": "1.0.0",
+      "role": "目的、守る条件、公表済みの事実を案件と版で区別する",
+      "when": "案件の開始、改版、担当交代時",
+      "inputs": [
+        "案件の目的と版",
+        "公表済みの根拠"
+      ],
+      "outputs": [
+        "各部門が参照できる共通事実",
+        "判断の対象版"
+      ],
+      "permissions": [
+        "許可された案件の状態だけを扱い、他部門の独自案を先に渡さない"
+      ],
+      "depends": [
+        "registry"
+      ],
+      "owner": "共通基盤の管理者",
+      "source_kind": "同梱ファイル",
+      "reference": "eh.py"
+    },
+    {
+      "id": "check-cards",
+      "name": "検査カルテ",
+      "version": "1.0.0",
+      "role": "適用条件と確認方法を検査番号で示す",
+      "when": "複数条件で変更と維持対象を検査する時",
+      "inputs": [
+        "検査番号",
+        "対象外の理由",
+        "案件固有の検査"
+      ],
+      "outputs": [
+        "未確認の検査計画"
+      ],
+      "permissions": [
+        "計画の生成のみ。実測や判定は別"
+      ],
+      "depends": [],
+      "owner": "カルテの管理者",
+      "source_kind": "同梱ファイル",
+      "reference": "cards/cards.py"
+    },
+    {
+      "id": "scoped-recall",
+      "name": "既存知見の検索",
+      "version": "1.0.0",
+      "role": "指定された所属の範囲で既存の要約を取得する",
+      "when": "今ある証拠で判断が足りず、参照先が確定した時",
+      "inputs": [
+        "所属",
+        "検索語句"
+      ],
+      "outputs": [
+        "最大3件の要約",
+        "欠落項目"
+      ],
+      "permissions": [
+        "索引の読み取りのみ。原文や登録処理は含めない"
+      ],
+      "depends": [],
+      "owner": "知見索引の管理者",
+      "source_kind": "同梱ファイル",
+      "reference": "knowledge/scripts/recall.py"
+    },
+    {
+      "id": "local-adapters",
+      "name": "検査選定と要約の受け渡し",
+      "version": "1.0.0",
+      "role": "担当からの選定を検証し、必要時の要約と人が読める検査案を作る",
+      "when": "選定を受け取った時または独自案の保存後に要約を求める時",
+      "inputs": [
+        "検査案または許可済みの検索条件"
+      ],
+      "outputs": [
+        "表示用の検査案",
+        "必要時のローカル要約"
+      ],
+      "permissions": [
+        "読み取りと整形のみ。外部送信なし"
+      ],
+      "depends": [
+        "check-cards",
+        "scoped-recall"
+      ],
+      "owner": "共通基盤の管理者",
+      "source_kind": "同梱ファイル",
+      "reference": "ehlib/adapters.py"
+    },
+    {
+      "id": "parent-operation",
+      "name": "親の運用",
+      "version": "1.0.0",
+      "role": "対象版、公開範囲、未解決の懸念と実際の結果を照合する",
+      "when": "複数条件の照合、担当交代、改善の検証が必要な時",
+      "inputs": [
+        "公開可能な観測",
+        "担当ごとの助言",
+        "本人の指定"
+      ],
+      "outputs": [
+        "助言への判断と異議",
+        "実施結果と未確認事項"
+      ],
+      "permissions": [
+        "既に許可された案件と操作のみ。実装の許可や送信権限は別に扱う"
+      ],
+      "depends": [
+        "case-store"
+      ],
+      "owner": "親担当",
+      "source_kind": "同梱ファイル",
+      "reference": "operator/AGENTS.md"
+    },
+    {
+      "id": "director",
+      "name": "支援の選択",
+      "version": "1.0.0",
+      "role": "明示されたリスクに応じて担当を選ぶ",
+      "when": "着手時または条件変更時",
+      "inputs": [
+        "条件"
+      ],
+      "outputs": [
+        "担当と独立案の要否"
+      ],
+      "permissions": [
+        "指定した入力のみ。自動採用なし"
+      ],
+      "depends": [
+        "case-store"
+      ],
+      "owner": "親担当",
+      "source_kind": "同梱ファイル",
+      "reference": "ehlib/director.py"
+    },
+    {
+      "id": "verification",
+      "name": "実測",
+      "version": "1.0.0",
+      "role": "事前条件と結果を照合する",
+      "when": "検査案受理後",
+      "inputs": [
+        "対象・事前条件・観測"
+      ],
+      "outputs": [
+        "合否と未確認"
+      ],
+      "permissions": [
+        "指定した入力のみ。自動採用なし"
+      ],
+      "depends": [
+        "case-store"
+      ],
+      "owner": "親担当",
+      "source_kind": "同梱ファイル",
+      "reference": "ehlib/verification.py"
+    },
+    {
+      "id": "learning",
+      "name": "改善候補の記録",
+      "version": "1.0.0",
+      "role": "条件と反例を個別の根拠から分離する",
+      "when": "案件終了後",
+      "inputs": [
+        "共有可能な判断と根拠"
+      ],
+      "outputs": [
+        "未採用の改善候補"
+      ],
+      "permissions": [
+        "指定した入力のみ。自動採用なし"
+      ],
+      "depends": [
+        "case-store"
+      ],
+      "owner": "親担当",
+      "source_kind": "同梱ファイル",
+      "reference": "ehlib/learning.py"
+    },
+    {
+      "id": "study",
+      "name": "改善試行",
+      "version": "1.0.0",
+      "role": "条件と負担を比較して継続の可否を示す",
+      "when": "仮説を小さく試す時",
+      "inputs": [
+        "試行条件・観測"
+      ],
+      "outputs": [
+        "停止理由・比較結果"
+      ],
+      "permissions": [
+        "指定した入力のみ。自動採用なし"
+      ],
+      "depends": [],
+      "owner": "親担当",
+      "source_kind": "同梱ファイル",
+      "reference": "ehlib/study.py"
+    }
+  ]
+}

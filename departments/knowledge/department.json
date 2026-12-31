@@ -1,0 +1,24 @@
+{
+  "id": "knowledge",
+  "name": "知見参照",
+  "version": "1.0.0",
+  "role": "既読情報で足りない論点を絞り、参照すべき既存知見の条件を提案する",
+  "when": "独自案の保存後も判断を変え得る不足がある時",
+  "inputs": [
+    "共通案件で公表済みの目的・条件・事実"
+  ],
+  "outputs": [
+    "所属を限定した検索語句",
+    "参照の要否と理由"
+  ],
+  "permissions": [
+    "公開済みの共通事実を読む",
+    "担当範囲の案を返す"
+  ],
+  "depends": [
+    "case-store",
+    "scoped-recall"
+  ],
+  "skill": "eh-knowledge",
+  "capability": "lookup"
+}

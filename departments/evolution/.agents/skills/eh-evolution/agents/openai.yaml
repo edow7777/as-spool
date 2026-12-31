@@ -1,0 +1,4 @@
+interface:
+  display_name: "A’s Spool　改善候補の棚卸し"
+  short_description: "介入と対応の根拠を分け、反例のある小さな改善候補として残す"
+  default_prompt: "$eh-evolution を使い、指定された案件の公開情報から担当範囲の助言と未確認点を返してください。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "A’s Spool　知見参照"
+  short_description: "案件の範囲に絞って既存の知見を調べ、使える条件と限界を返す"
+  default_prompt: "$eh-knowledge を使い、指定された案件の公開情報から担当範囲の助言と未確認点を返してください。"

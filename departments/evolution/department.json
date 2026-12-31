@@ -1,0 +1,24 @@
+{
+  "id": "evolution",
+  "name": "改善候補",
+  "version": "1.0.0",
+  "role": "本人の介入や判断変更を、再利用できる一つの条件と反例に整理する",
+  "when": "公開済みの事後比較に再利用できる判断がある時",
+  "inputs": [
+    "共通案件で公表済みの目的・条件・事実"
+  ],
+  "outputs": [
+    "判断の候補と適用外",
+    "寄与の限界と未確認点"
+  ],
+  "permissions": [
+    "公開済みの共通事実を読む",
+    "担当範囲の案を返す"
+  ],
+  "depends": [
+    "case-store",
+    "learning"
+  ],
+  "skill": "eh-evolution",
+  "capability": "candidate"
+}

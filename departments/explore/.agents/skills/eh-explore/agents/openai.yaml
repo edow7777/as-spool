@@ -1,0 +1,4 @@
+interface:
+  display_name: "A’s Spool　代替案の探索"
+  short_description: "低負担で試せる別案を見つけ、反例と比較できる条件を添えて返す"
+  default_prompt: "$eh-explore を使い、指定された案件の公開情報から担当範囲の助言と未確認点を返してください。"

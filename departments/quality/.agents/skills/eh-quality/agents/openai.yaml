@@ -1,0 +1,4 @@
+interface:
+  display_name: "A’s Spool　品質検査"
+  short_description: "既存の作業カルテから検査を選び、維持条件と未実測を区別する"
+  default_prompt: "$eh-quality を使い、指定された案件の公開情報から担当範囲の助言と未確認点を返してください。"

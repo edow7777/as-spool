@@ -1,0 +1,23 @@
+{
+  "id": "explore",
+  "name": "代替案の探索",
+  "version": "1.0.0",
+  "role": "制約内で余分な作業を減らす別案とデメリットを考える",
+  "when": "複数の実現方法があり、差が判断に影響する時",
+  "inputs": [
+    "共通案件で公表済みの目的・条件・事実"
+  ],
+  "outputs": [
+    "代替案",
+    "比較の観点と反例"
+  ],
+  "permissions": [
+    "公開済みの共通事実を読む",
+    "担当範囲の案を返す"
+  ],
+  "depends": [
+    "case-store"
+  ],
+  "skill": "eh-explore",
+  "capability": "advice"
+}
